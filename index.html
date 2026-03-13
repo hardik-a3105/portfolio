@@ -1,18 +1,19 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Hardik Agrawal — CS Student, ML Enthusiast & Aspiring Developer from Vadodara, India." />
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Hardik Agrawal — CS Student, ML Enthusiast & Aspiring Developer from Vadodara, India."/>
   <title>Hardik Agrawal</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
 </head>
 <body>
 
   <div class="cursor" id="cursor"></div>
+  <div class="page-progress" id="pageProgress"></div>
   <div class="toast" id="toast"></div>
   <button class="back-top" id="backTop" aria-label="Back to top">
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
@@ -21,30 +22,34 @@
   </button>
 
   <!-- NAV -->
-  <nav>
+  <nav id="navbar">
     <a href="#hero" class="nav-logo">&lt;hardik /&gt;</a>
     <ul class="nav-links">
-      <li><a href="#about"><span>01.</span> about</a></li>
-      <li><a href="#skills"><span>02.</span> skills</a></li>
-      <li><a href="#projects"><span>03.</span> projects</a></li>
-      <li><a href="#contact"><span>04.</span> contact</a></li>
+      <li><a href="#about">about</a></li>
+      <li><a href="#skills">skills</a></li>
+      <li><a href="#projects">projects</a></li>
+      <li><a href="#experience">experience</a></li>
+      <li><a href="#contact">contact</a></li>
     </ul>
-    <button class="hamburger" aria-label="Toggle menu">
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
       <span></span><span></span><span></span>
     </button>
   </nav>
-  <div class="mobile-nav">
-    <a href="#about"><span>01.</span> about</a>
-    <a href="#skills"><span>02.</span> skills</a>
-    <a href="#projects"><span>03.</span> projects</a>
-    <a href="#contact"><span>04.</span> contact</a>
+  <div class="mobile-nav" id="mobileNav">
+    <a href="#about">about</a>
+    <a href="#skills">skills</a>
+    <a href="#projects">projects</a>
+    <a href="#experience">experience</a>
+    <a href="#contact">contact</a>
   </div>
 
-  <!-- HERO -->
+  <!-- ═══ HERO ═══ -->
   <section id="hero">
+    <canvas id="particleCanvas"></canvas>
     <div class="orb orb-1"></div>
     <div class="orb orb-2"></div>
     <div class="orb orb-3"></div>
+
     <div class="hero-inner">
       <div class="hero-content">
         <p class="hero-greeting">// hello, world 👋</p>
@@ -54,152 +59,339 @@
         <div class="hero-ctas">
           <a href="#projects" class="btn-accent">View Projects →</a>
           <a href="#contact" class="btn-outline">Get in Touch</a>
+          <a href="#" class="btn-ghost" download title="Download Resume">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+            </svg>
+            Resume
+          </a>
         </div>
         <div class="hero-badges">
           <span class="hero-badge">📍 Vadodara, Gujarat</span>
-          <span class="hero-badge">🎓 B.Tech CSE @ CHARUSAT</span>
+          <span class="hero-badge">🎓 CHARUSAT · CGPA 7.89</span>
           <span class="hero-badge">🔍 Open to Internships</span>
         </div>
       </div>
 
+      <!-- Photo: spinning border ring is a SEPARATE element from the image -->
+      <div class="hero-photo-wrap">
+        <div class="hero-photo-outer">
+          <div class="hero-photo-spinner"></div>
+          <div class="hero-photo-inner">
+            <img src="me.jpeg" alt="Hardik Agrawal" class="hero-photo-img"/>
+          </div>
+        </div>
+        <div class="hero-photo-glow"></div>
+        <div class="hero-photo-tag">
+          <span class="tag-dot"></span> Available for internship
+        </div>
+      </div>
     </div>
+
     <div class="hero-scroll">
       <span>scroll</span>
       <div class="scroll-line"></div>
     </div>
   </section>
 
-  <!-- ABOUT -->
+  <!-- ═══ ABOUT ═══ (no photo — clean text layout) -->
   <section id="about">
-    <div class="section-label"><span>01.</span> about_me</div>
+    <div class="section-label">about_me</div>
     <h2 class="section-title">About Me</h2>
     <div class="divider"></div>
-    <div class="about-grid">
-      <div class="about-photo-col reveal">
-        <div class="about-photo-frame">
-          <div class="corner tl"></div><div class="corner tr"></div>
-          <div class="corner bl"></div><div class="corner br"></div>
-          <img src="me.jpeg" alt="Profile Photo" class="about-photo" />
+
+    <div class="about-layout">
+      <!-- Stats bar -->
+      <div class="about-stats reveal">
+        <div class="astat">
+          <div class="astat-num" data-target="4">0</div>
+          <div class="astat-lbl">Semesters</div>
         </div>
-        <div class="about-edu reveal reveal-delay-1">
+        <div class="astat-sep"></div>
+        <div class="astat">
+          <div class="astat-num" data-target="90">0</div>
+          <div class="astat-lbl">HSC Percentile</div>
+        </div>
+        <div class="astat-sep"></div>
+        <div class="astat">
+          <div class="astat-num" data-target="2">0</div>
+          <div class="astat-lbl">Certifications</div>
+        </div>
+        <div class="astat-sep"></div>
+        <div class="astat">
+          <div class="astat-num" data-target="1">0</div>
+          <div class="astat-lbl">ML Projects</div>
+        </div>
+      </div>
+
+      <!-- Two-col bio + education -->
+      <div class="about-body">
+        <div class="about-bio reveal reveal-delay-1">
+          <p>I'm <strong>Hardik Agrawal</strong>, a 2nd-year B.Tech Computer Science student at <strong>CHARUSAT, Anand</strong> with a CGPA of <strong>7.89</strong>. My core interests lie in <strong>Artificial Intelligence</strong>, <strong>Machine Learning</strong>, and full-stack web development.</p>
+          <p>I've built an <strong>ML-based Smart Agriculture System</strong> that recommends crops, suggests fertilizers, and predicts crop yield. I participated in the <strong>Smart India Hackathon</strong> and regularly practice <strong>DSA &amp; competitive programming</strong> to sharpen problem-solving skills.</p>
+          <p>I hold Coursera certifications in <strong>Core Java</strong> and <strong>DSA Analysis</strong>, and I'm actively seeking an <strong>internship</strong> where I can contribute and grow alongside experienced engineers.</p>
+          <div class="about-pills">
+            <span class="pill">📍 Vadodara, Gujarat</span>
+            <span class="pill">🏆 Smart India Hackathon</span>
+            <span class="pill">🗣 English · Hindi · Gujarati</span>
+            <span class="pill">📜 2× Coursera Certified</span>
+          </div>
+        </div>
+
+        <div class="about-edu reveal reveal-delay-2">
+          <div class="edu-heading">Education</div>
           <div class="edu-timeline">
             <div class="edu-item">
-              <div class="edu-degree">B.Tech — CSE</div>
-              <div class="edu-school">CHARUSAT, Anand</div>
-              <div class="edu-meta">2024 – Present · CGPA 7.89</div>
+              <div class="edu-dot"></div>
+              <div class="edu-content">
+                <div class="edu-degree">B.Tech — Computer Science Engg.</div>
+                <div class="edu-school">CHARUSAT, Anand</div>
+                <div class="edu-meta">2024 – Present &nbsp;·&nbsp; CGPA: 7.89</div>
+              </div>
             </div>
             <div class="edu-item">
-              <div class="edu-degree">HSC Science (GSEB)</div>
-              <div class="edu-school">Shreyas Vidyalaya, Vadodara</div>
-              <div class="edu-meta">2024 · 90 Percentile</div>
+              <div class="edu-dot"></div>
+              <div class="edu-content">
+                <div class="edu-degree">HSC — Science (GSEB)</div>
+                <div class="edu-school">Shreyas Vidyalaya, Vadodara</div>
+                <div class="edu-meta">March 2024 &nbsp;·&nbsp; 90 Percentile</div>
+              </div>
             </div>
             <div class="edu-item">
-              <div class="edu-degree">SSC (GSEB)</div>
-              <div class="edu-school">MG Vidyalaya, Vadodara</div>
-              <div class="edu-meta">2022 · 89.64 Percentile</div>
+              <div class="edu-dot"></div>
+              <div class="edu-content">
+                <div class="edu-degree">SSC (GSEB)</div>
+                <div class="edu-school">MG Vidyalaya, Vadodara</div>
+                <div class="edu-meta">March 2022 &nbsp;·&nbsp; 89.64 Percentile</div>
+              </div>
             </div>
           </div>
         </div>
       </div>
-      <div class="about-bio reveal reveal-delay-1">
-        <p>I'm <strong>Hardik Agrawal</strong>, a 2nd-year B.Tech Computer Science student at <strong>CHARUSAT, Anand</strong> with a CGPA of <strong>7.89</strong>. I'm deeply interested in Artificial Intelligence, Machine Learning, and building real-world applications.</p>
-        <p>I've built an <strong>ML-based Smart Agriculture System</strong> that recommends crops and predicts yield, participated in the <strong>Smart India Hackathon</strong>, and regularly practice <strong>DSA &amp; competitive programming</strong> to sharpen my problem-solving skills.</p>
-        <p>I hold certifications in <strong>Core Java</strong> and <strong>Data Structures &amp; Algorithms</strong> from Coursera and I'm actively looking for an <strong>internship</strong> where I can contribute and grow.</p>
-        <div class="about-pills">
-          <span class="pill">🌍 Vadodara, Gujarat</span>
-          <span class="pill">🎓 4th Semester · CGPA 7.89</span>
-          <span class="pill">🏆 Smart India Hackathon</span>
-          <span class="pill">🗣 English · Hindi · Gujarati</span>
-          <span class="pill">📜 2× Coursera Certified</span>
-        </div>
-        <div class="about-stats">
-          <div class="astat"><div class="astat-num" data-target="7">0</div><div class="astat-lbl">Sem. Ongoing</div></div>
-          <div class="astat"><div class="astat-num" data-target="89">0</div><div class="astat-lbl">% in HSC</div></div>
-          <div class="astat"><div class="astat-num" data-target="2">0</div><div class="astat-lbl">Certifications</div></div>
-          <div class="astat"><div class="astat-num" data-target="1">0</div><div class="astat-lbl">ML Project</div></div>
-        </div>
-      </div>
     </div>
   </section>
 
-  <!-- SKILLS -->
+  <!-- ═══ SKILLS ═══ -->
   <section id="skills">
-    <div class="section-label"><span>02.</span> skills</div>
+    <div class="section-label">skills</div>
     <h2 class="section-title">Skills</h2>
     <div class="divider"></div>
     <div class="skills-grid">
-      <div class="skill-card reveal"><div class="skill-card-icon">💻</div><div class="skill-card-title">Languages</div><div class="skill-items-list"><span class="s-tag">C</span><span class="s-tag">C++</span><span class="s-tag">Java</span><span class="s-tag">Python</span><span class="s-tag">PHP</span></div></div>
-      <div class="skill-card reveal reveal-delay-1"><div class="skill-card-icon">🤖</div><div class="skill-card-title">ML / Data</div><div class="skill-items-list"><span class="s-tag">Scikit-learn</span><span class="s-tag">Pandas</span><span class="s-tag">NumPy</span><span class="s-tag">ML Algorithms</span></div></div>
-      <div class="skill-card reveal reveal-delay-2"><div class="skill-card-icon">🌐</div><div class="skill-card-title">Web</div><div class="skill-items-list"><span class="s-tag">HTML</span><span class="s-tag">CSS</span><span class="s-tag">JavaScript</span><span class="s-tag">Bootstrap</span><span class="s-tag">Node.js</span></div></div>
-      <div class="skill-card reveal"><div class="skill-card-icon">🗄️</div><div class="skill-card-title">Databases</div><div class="skill-items-list"><span class="s-tag">MySQL</span><span class="s-tag">MongoDB</span><span class="s-tag">Supabase</span></div></div>
-      <div class="skill-card reveal reveal-delay-1"><div class="skill-card-icon">🛠️</div><div class="skill-card-title">Tools</div><div class="skill-items-list"><span class="s-tag">Git</span><span class="s-tag">GitHub</span><span class="s-tag">JIRA</span><span class="s-tag">VS Code</span></div></div>
-      <div class="skill-card reveal reveal-delay-2"><div class="skill-card-icon">📜</div><div class="skill-card-title">Certifications</div><div class="skill-items-list"><span class="s-tag">Core Java</span><span class="s-tag">DSA Analysis</span><span class="s-tag">Coursera</span></div></div>
+      <div class="skill-card reveal">
+        <div class="skill-card-icon">💻</div>
+        <div class="skill-card-title">Languages</div>
+        <div class="skill-items-list">
+          <span class="s-tag">C</span><span class="s-tag">C++</span><span class="s-tag">Java</span><span class="s-tag">Python</span><span class="s-tag">PHP</span>
+        </div>
+      </div>
+      <div class="skill-card reveal reveal-delay-1">
+        <div class="skill-card-icon">🤖</div>
+        <div class="skill-card-title">ML / Data Science</div>
+        <div class="skill-items-list">
+          <span class="s-tag">Scikit-learn</span><span class="s-tag">Pandas</span><span class="s-tag">NumPy</span><span class="s-tag">ML Algorithms</span>
+        </div>
+      </div>
+      <div class="skill-card reveal reveal-delay-2">
+        <div class="skill-card-icon">🌐</div>
+        <div class="skill-card-title">Web Development</div>
+        <div class="skill-items-list">
+          <span class="s-tag">HTML</span><span class="s-tag">CSS</span><span class="s-tag">JavaScript</span><span class="s-tag">Bootstrap</span><span class="s-tag">Node.js</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-card-icon">🗄️</div>
+        <div class="skill-card-title">Databases</div>
+        <div class="skill-items-list">
+          <span class="s-tag">MySQL</span><span class="s-tag">MongoDB</span><span class="s-tag">Supabase</span>
+        </div>
+      </div>
+      <div class="skill-card reveal reveal-delay-1">
+        <div class="skill-card-icon">🛠️</div>
+        <div class="skill-card-title">Tools & Platforms</div>
+        <div class="skill-items-list">
+          <span class="s-tag">Git</span><span class="s-tag">GitHub</span><span class="s-tag">JIRA</span><span class="s-tag">VS Code</span>
+        </div>
+      </div>
+      <div class="skill-card reveal reveal-delay-2">
+        <div class="skill-card-icon">📐</div>
+        <div class="skill-card-title">CS Fundamentals</div>
+        <div class="skill-items-list">
+          <span class="s-tag">DSA</span><span class="s-tag">OOP</span><span class="s-tag">DBMS</span><span class="s-tag">OS</span>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- PROJECTS -->
+  <!-- ═══ PROJECTS ═══ -->
   <section id="projects">
-    <div class="section-label"><span>03.</span> projects</div>
+    <div class="section-label">projects</div>
     <h2 class="section-title">Projects</h2>
     <div class="divider"></div>
     <div class="proj-grid">
-      <div class="proj-card reveal">
-        <div class="proj-top"><div class="proj-icon">🌾</div><a href="#" class="proj-link" title="View on GitHub"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg></a></div>
-        <div><span class="proj-badge">ML Project</span><div class="proj-title">Smart Agriculture System</div></div>
-        <p class="proj-desc">Developed a machine learning model to recommend suitable crops and fertilizers based on soil and climate data, and predict crop yield using real agricultural datasets. Applied data preprocessing, feature engineering, and multiple classification algorithms.</p>
-        <div class="proj-stack"><span>Python</span><span>Pandas</span><span>NumPy</span><span>Scikit-learn</span></div>
+      <div class="proj-card featured reveal">
+        <div class="proj-top">
+          <div class="proj-icon">🌾</div>
+          <a href="#" class="proj-link" title="View on GitHub">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/>
+            </svg>
+          </a>
+        </div>
+        <div>
+          <span class="proj-badge">Featured · ML Project</span>
+          <div class="proj-title">Smart Agriculture System</div>
+        </div>
+        <p class="proj-desc">Engineered an end-to-end machine learning system to assist farmers in making data-driven decisions. Recommends optimal crops and fertilizers based on soil nutrients, temperature, and rainfall — while predicting expected crop yield. Implemented data preprocessing pipelines, feature engineering, and benchmarked multiple classification algorithms.</p>
+        <div class="proj-highlights">
+          <span>✓ Crop recommendation</span>
+          <span>✓ Fertilizer suggestion</span>
+          <span>✓ Yield prediction</span>
+        </div>
+        <div class="proj-stack">
+          <span>Python</span><span>Pandas</span><span>NumPy</span><span>Scikit-learn</span>
+        </div>
       </div>
+
       <div class="proj-card reveal reveal-delay-1">
         <div class="proj-top"><div class="proj-icon">🏆</div></div>
-        <div><span class="proj-badge" style="background:rgba(124,110,247,0.12);color:#9d92f9;border-color:rgba(124,110,247,0.25);">Hackathon</span><div class="proj-title">Smart India Hackathon</div></div>
-        <p class="proj-desc">Collaborated in a team to solve a real-world government problem statement. Demonstrated strong problem-solving skills, teamwork, and technical competence under time pressure.</p>
-        <div class="proj-stack"><span>Team Project</span><span>Problem Solving</span><span>2nd Year</span></div>
+        <div>
+          <span class="proj-badge" style="background:rgba(124,110,247,0.12);color:#9d92f9;border-color:rgba(124,110,247,0.25);">Hackathon</span>
+          <div class="proj-title">Smart India Hackathon</div>
+        </div>
+        <p class="proj-desc">Competed in one of India's largest national hackathons. Collaborated with a cross-functional team to design and prototype a solution for a real-world government problem statement under tight deadlines.</p>
+        <div class="proj-stack"><span>Team Collaboration</span><span>Problem Solving</span><span>Rapid Prototyping</span></div>
       </div>
+
       <div class="proj-card placeholder reveal reveal-delay-2">
         <div class="proj-top"><div class="proj-icon">🚧</div></div>
-        <div><span class="proj-badge">Coming Soon</span><div class="proj-title">Next Project</div></div>
+        <div>
+          <span class="proj-badge">Coming Soon</span>
+          <div class="proj-title">Next Project</div>
+        </div>
         <p class="proj-desc">Always building something new. Stay tuned!</p>
-        <div class="proj-stack"><span>???</span></div>
+        <div class="proj-stack"><span>In Progress</span></div>
       </div>
     </div>
   </section>
 
-  <!-- CONTACT -->
+  <!-- ═══ EXPERIENCE ═══ -->
+  <section id="experience">
+    <div class="section-label">experience</div>
+    <h2 class="section-title">Experience &amp; Activities</h2>
+    <div class="divider"></div>
+    <div class="exp-grid">
+      <div class="exp-card reveal">
+        <div class="exp-icon">🏆</div>
+        <div class="exp-body">
+          <div class="exp-title">Smart India Hackathon — Participant</div>
+          <div class="exp-org">Government of India · National Level</div>
+          <div class="exp-date">2025 · 2nd Year</div>
+          <p class="exp-desc">Selected to represent the university at SIH. Worked in a team to ideate, design, and present a tech-driven solution to a real government problem statement within 36 hours.</p>
+          <div class="exp-tags"><span>Teamwork</span><span>Problem Solving</span><span>Presentation</span></div>
+        </div>
+      </div>
+      <div class="exp-card reveal reveal-delay-1">
+        <div class="exp-icon">📜</div>
+        <div class="exp-body">
+          <div class="exp-title">Core Java Certification</div>
+          <div class="exp-org">Coursera</div>
+          <div class="exp-date">2024</div>
+          <p class="exp-desc">Completed a comprehensive Java programming course covering OOP, data structures, exception handling, and core Java APIs.</p>
+          <div class="exp-tags"><span>Java</span><span>OOP</span><span>Coursera</span></div>
+        </div>
+      </div>
+      <div class="exp-card reveal reveal-delay-2">
+        <div class="exp-icon">📊</div>
+        <div class="exp-body">
+          <div class="exp-title">Data Structures &amp; Algorithm Analysis</div>
+          <div class="exp-org">Coursera</div>
+          <div class="exp-date">2024</div>
+          <p class="exp-desc">Studied advanced algorithmic techniques including dynamic programming, graph algorithms, sorting, and complexity analysis.</p>
+          <div class="exp-tags"><span>DSA</span><span>Algorithms</span><span>Competitive Coding</span></div>
+        </div>
+      </div>
+      <div class="exp-card reveal">
+        <div class="exp-icon">⚔️</div>
+        <div class="exp-body">
+          <div class="exp-title">DSA Practice &amp; Coding Contests</div>
+          <div class="exp-org">LeetCode / CodeChef / HackerRank</div>
+          <div class="exp-date">Ongoing</div>
+          <p class="exp-desc">Consistently practice data structures and algorithms and participate in coding contests to strengthen analytical thinking and reasoning under pressure.</p>
+          <div class="exp-tags"><span>LeetCode</span><span>Algorithms</span><span>Logical Thinking</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ CONTACT ═══ -->
   <section id="contact">
-    <div class="section-label"><span>04.</span> contact</div>
+    <div class="section-label">contact</div>
     <h2 class="section-title">Get In Touch</h2>
     <div class="divider"></div>
-    <div class="contact-inner reveal">
-      <p class="contact-sub">I'm currently looking for internship opportunities. Whether you have a question, a project idea, or just want to say hi — my inbox is always open!</p>
-      <form onsubmit="handleSubmit(event)">
-        <div class="form-row">
-          <div class="form-field"><label>// name</label><input type="text" placeholder="Your name" required /></div>
-          <div class="form-field"><label>// email</label><input type="email" placeholder="you@email.com" required /></div>
+    <div class="contact-wrapper reveal">
+      <div class="contact-left">
+        <p class="contact-sub">I'm actively looking for <strong>internship opportunities</strong> in software development, machine learning, or related fields. Whether you have a project, a question, or just want to connect — feel free to reach out!</p>
+        <div class="contact-info-list">
+          <a href="mailto:hardikagrawal736@gmail.com" class="contact-info-item">
+            <div class="cii-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="4" width="20" height="16" rx="2"/>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 01-2.06 0L2 7"/>
+              </svg>
+            </div>
+            <div>
+              <div class="cii-label">Email</div>
+              <div class="cii-value">hardikagrawal736@gmail.com</div>
+            </div>
+          </a>
+          <a href="https://linkedin.com/in/hardik-agrawal-190216318" target="_blank" rel="noopener" class="contact-info-item">
+            <div class="cii-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+              </svg>
+            </div>
+            <div>
+              <div class="cii-label">LinkedIn</div>
+              <div class="cii-value">hardik-agrawal-190216318</div>
+            </div>
+          </a>
+          <a href="tel:+917016656267" class="contact-info-item">
+            <div class="cii-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.22 1.18 2 2 0 012.22 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/>
+              </svg>
+            </div>
+            <div>
+              <div class="cii-label">Phone</div>
+              <div class="cii-value">+91 70166 56267</div>
+            </div>
+          </a>
         </div>
-        <div class="form-field"><label>// message</label><textarea placeholder="What's on your mind?"></textarea></div>
-        <button type="submit" id="submitBtn" class="btn-accent" style="width:100%;justify-content:center;">Send Message →</button>
-      </form>
-      <div class="contact-links">
-        <a href="mailto:hardikagrawal736@gmail.com" class="c-link">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 01-2.06 0L2 7"/></svg>
-          hardikagrawal736@gmail.com
-        </a>
-        <a href="https://linkedin.com/in/hardik-agrawal-190216318" target="_blank" rel="noopener" class="c-link">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-          LinkedIn
-        </a>
-        <a href="tel:+917016656267" class="c-link">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.22 1.18 2 2 0 012.22 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
-          +91 70166 56267
-        </a>
+      </div>
+
+      <div class="contact-right">
+        <form onsubmit="handleSubmit(event)" class="contact-form">
+          <div class="form-row">
+            <div class="form-field"><label>// name</label><input type="text" placeholder="Your name" required/></div>
+            <div class="form-field"><label>// email</label><input type="email" placeholder="you@email.com" required/></div>
+          </div>
+          <div class="form-field"><label>// subject</label><input type="text" placeholder="Internship / Collaboration / Other"/></div>
+          <div class="form-field"><label>// message</label><textarea placeholder="Tell me about the opportunity or just say hi!"></textarea></div>
+          <button type="submit" id="submitBtn" class="btn-accent" style="width:100%;justify-content:center;">Send Message →</button>
+        </form>
       </div>
     </div>
   </section>
 
   <!-- FOOTER -->
   <footer>
-    <span>designed &amp; built by <span class="hl">Hardik Agrawal</span></span>
-    <span>© <span id="year"></span> · Made with <span class="footer-heart">♥</span></span>
+    <div class="footer-left">
+      <span class="footer-logo">&lt;hardik /&gt;</span>
+      <span>CS Student · ML Enthusiast · Vadodara, India</span>
+    </div>
+    <div class="footer-right">
+      <span>© <span id="year"></span> Hardik Agrawal · Made with <span class="footer-heart">♥</span></span>
+    </div>
   </footer>
 
   <script src="script.js"></script>

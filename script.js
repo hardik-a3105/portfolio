@@ -1,50 +1,112 @@
 /* ============================================================
-   Hardik Agrawal — Portfolio JavaScript
+   Hardik Agrawal — Portfolio  |  script.js
    ============================================================ */
 
 document.addEventListener('DOMContentLoaded', () => {
 
-  // ── 1. CUSTOM CURSOR ────────────────────────────────────
-  const cursor = document.getElementById('cursor');
+  // ── 1. PAGE PROGRESS ─────────────────────────────────
+  const progress = document.getElementById('pageProgress');
+  window.addEventListener('scroll', () => {
+    const pct = window.scrollY / (document.body.scrollHeight - window.innerHeight) * 100;
+    progress.style.width = pct + '%';
+  }, { passive: true });
 
-  document.addEventListener('mousemove', (e) => {
+
+  // ── 2. CUSTOM CURSOR ─────────────────────────────────
+  const cursor = document.getElementById('cursor');
+  document.addEventListener('mousemove', e => {
     cursor.style.left = e.clientX + 'px';
     cursor.style.top  = e.clientY + 'px';
   });
-
-  document.querySelectorAll('a, button, .skill-card, .proj-card, .photo-frame, .pill, .about-photo-frame').forEach(el => {
+  document.querySelectorAll('a, button, .skill-card, .proj-card, .exp-card, .pill, .contact-info-item').forEach(el => {
     el.addEventListener('mouseenter', () => cursor.classList.add('hovering'));
     el.addEventListener('mouseleave', () => cursor.classList.remove('hovering'));
   });
-
   document.addEventListener('mouseleave', () => cursor.style.opacity = '0');
   document.addEventListener('mouseenter', () => cursor.style.opacity = '1');
 
 
-  // ── 2. NAVBAR ───────────────────────────────────────────
-  const nav      = document.querySelector('nav');
+  // ── 3. PARTICLE CANVAS ───────────────────────────────
+  const canvas = document.getElementById('particleCanvas');
+  const ctx    = canvas.getContext('2d');
+
+  function resize() {
+    canvas.width  = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  class Particle {
+    constructor() { this.init(); }
+    init() {
+      this.x = Math.random() * canvas.width;
+      this.y = Math.random() * canvas.height;
+      this.vx = (Math.random() - 0.5) * 0.28;
+      this.vy = (Math.random() - 0.5) * 0.28;
+      this.r  = Math.random() * 1.4 + 0.3;
+      this.a  = Math.random() * 0.4 + 0.1;
+    }
+    update() {
+      this.x += this.vx; this.y += this.vy;
+      if (this.x < 0 || this.x > canvas.width || this.y < 0 || this.y > canvas.height) this.init();
+    }
+    draw() {
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(124,110,247,${this.a})`;
+      ctx.fill();
+    }
+  }
+
+  const particles = Array.from({ length: 75 }, () => new Particle());
+
+  function drawLines() {
+    for (let i = 0; i < particles.length; i++) {
+      for (let j = i + 1; j < particles.length; j++) {
+        const dx = particles[i].x - particles[j].x;
+        const dy = particles[i].y - particles[j].y;
+        const d  = Math.sqrt(dx*dx + dy*dy);
+        if (d < 95) {
+          ctx.beginPath();
+          ctx.moveTo(particles[i].x, particles[i].y);
+          ctx.lineTo(particles[j].x, particles[j].y);
+          ctx.strokeStyle = `rgba(124,110,247,${0.07*(1-d/95)})`;
+          ctx.lineWidth = 0.5; ctx.stroke();
+        }
+      }
+    }
+  }
+
+  function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    particles.forEach(p => { p.update(); p.draw(); });
+    drawLines();
+    requestAnimationFrame(animate);
+  }
+  animate();
+
+
+  // ── 4. NAV: scroll + active link ─────────────────────
+  const nav      = document.getElementById('navbar');
   const sections = document.querySelectorAll('section[id]');
   const navLinks = document.querySelectorAll('.nav-links a');
 
   function updateNav() {
     nav.classList.toggle('scrolled', window.scrollY > 20);
-
-    let current = '';
+    let cur = '';
     sections.forEach(s => {
-      if (window.scrollY >= s.offsetTop - 120) current = s.id;
+      if (window.scrollY >= s.offsetTop - 130) cur = s.id;
     });
-    navLinks.forEach(a => {
-      a.classList.toggle('active', a.getAttribute('href') === `#${current}`);
-    });
+    navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === `#${cur}`));
   }
   window.addEventListener('scroll', updateNav, { passive: true });
   updateNav();
 
 
-  // ── 3. HAMBURGER ────────────────────────────────────────
-  const hamburger = document.querySelector('.hamburger');
-  const mobileNav = document.querySelector('.mobile-nav');
-
+  // ── 5. HAMBURGER ─────────────────────────────────────
+  const hamburger = document.getElementById('hamburger');
+  const mobileNav = document.getElementById('mobileNav');
   hamburger?.addEventListener('click', () => {
     hamburger.classList.toggle('open');
     mobileNav.classList.toggle('open');
@@ -57,101 +119,113 @@ document.addEventListener('DOMContentLoaded', () => {
   );
 
 
-  // ── 4. SMOOTH SCROLL ────────────────────────────────────
+  // ── 6. SMOOTH SCROLL ─────────────────────────────────
   document.querySelectorAll('a[href^="#"]').forEach(a =>
     a.addEventListener('click', e => {
+      const h = a.getAttribute('href');
+      if (h === '#') return;
       e.preventDefault();
-      document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' });
+      document.querySelector(h)?.scrollIntoView({ behavior: 'smooth' });
     })
   );
 
 
-  // ── 5. SCROLL REVEAL ────────────────────────────────────
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((entry, i) => {
-      if (entry.isIntersecting) {
-        setTimeout(() => entry.target.classList.add('on'), i * 90);
-      }
+  // ── 7. SCROLL REVEAL ─────────────────────────────────
+  const revealIO = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) setTimeout(() => e.target.classList.add('on'), i * 90);
     });
   }, { threshold: 0.1 });
-  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  document.querySelectorAll('.reveal').forEach(el => revealIO.observe(el));
 
 
-  // ── 6. TYPED ANIMATION ──────────────────────────────────
+  // ── 8. TYPED ANIMATION ───────────────────────────────
   const typeEl = document.getElementById('typeTarget');
-  const roles  = [
-    'CS Student & ML Enthusiast',
-    'Building Cool Things',
-    'Learning Every Day',
-    'Open to Internships',
-  ];
-  let ri = 0, ci = 0, deleting = false;
+  const roles  = ['CS Student & ML Enthusiast', 'Building Cool Projects', 'Learning Every Day', 'Open to Internships'];
+  let ri = 0, ci = 0, del = false;
 
   function type() {
-    const current = roles[ri];
-    typeEl.innerHTML = current.slice(0, ci) + '<span class="typed-cursor">|</span>';
-
-    if (!deleting) {
+    const cur = roles[ri];
+    typeEl.innerHTML = cur.slice(0, ci) + '<span class="typed-cursor">|</span>';
+    if (!del) {
       ci++;
-      if (ci > current.length) {
-        deleting = true;
-        setTimeout(type, 2000);
-        return;
-      }
+      if (ci > cur.length) { del = true; setTimeout(type, 2200); return; }
     } else {
       ci--;
-      if (ci < 0) {
-        deleting = false;
-        ci = 0;
-        ri = (ri + 1) % roles.length;
-      }
+      if (ci < 0) { del = false; ci = 0; ri = (ri + 1) % roles.length; }
     }
-    setTimeout(type, deleting ? 45 : 85);
+    setTimeout(type, del ? 42 : 82);
   }
   type();
 
 
-  // ── 7. COUNT-UP ANIMATION ───────────────────────────────
-  function countUp(el, target, duration = 1500) {
-    const suffix = el.dataset.suffix || '';
-    let start    = 0;
-    const step   = target / (duration / 16);
-
+  // ── 9. COUNT-UP ──────────────────────────────────────
+  function countUp(el, target, dur = 1400) {
+    let v = 0;
+    const step = target / (dur / 16);
     const tick = () => {
-      start += step;
-      if (start >= target) {
-        el.textContent = target + suffix;
-        return;
-      }
-      el.textContent = Math.floor(start) + suffix;
-      requestAnimationFrame(tick);
+      v = Math.min(v + step, target);
+      el.textContent = Math.floor(v);
+      if (v < target) requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
   }
 
-  // Trigger count-up when the stats section enters view
-  const statsObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.querySelectorAll('.astat-num').forEach(el => {
-          const target = parseInt(el.dataset.target, 10);
-          countUp(el, target);
-        });
-        statsObserver.unobserve(entry.target);
+  new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.querySelectorAll('.astat-num').forEach(el => countUp(el, +el.dataset.target));
       }
     });
-  }, { threshold: 0.5 });
-
-  const statsBlock = document.querySelector('.about-stats');
-  if (statsBlock) statsObserver.observe(statsBlock);
+  }, { threshold: 0.5 }).observe(document.querySelector('.about-stats') || document.body);
 
 
-  // ── 8. FORM ─────────────────────────────────────────────
+  // ── 10. SKILL CARDS STAGGER ──────────────────────────
+  const skillIO = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => {
+          e.target.style.opacity   = '1';
+          e.target.style.transform = 'translateY(0)';
+        }, i * 75);
+        skillIO.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.skill-card').forEach(c => {
+    c.style.opacity   = '0';
+    c.style.transform = 'translateY(18px)';
+    c.style.transition = 'opacity .5s ease, transform .5s ease, border-color .2s, box-shadow .2s';
+    skillIO.observe(c);
+  });
+
+
+  // ── 11. EXP CARDS STAGGER ────────────────────────────
+  const expIO = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => {
+          e.target.style.opacity   = '1';
+          e.target.style.transform = 'translateY(0)';
+        }, i * 100);
+        expIO.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.exp-card').forEach(c => {
+    c.style.opacity   = '0';
+    c.style.transform = 'translateY(20px)';
+    c.style.transition = 'opacity .55s ease, transform .55s ease, border-color .2s, box-shadow .2s';
+    expIO.observe(c);
+  });
+
+
+  // ── 12. FORM ─────────────────────────────────────────
   const toast = document.getElementById('toast');
-
   function showToast(msg) {
-    toast.textContent = msg;
-    toast.classList.add('show');
+    toast.textContent = msg; toast.classList.add('show');
     setTimeout(() => toast.classList.remove('show'), 3500);
   }
 
@@ -160,56 +234,27 @@ document.addEventListener('DOMContentLoaded', () => {
     const btn   = document.getElementById('submitBtn');
     const name  = e.target.querySelector('input[type="text"]').value.trim();
     const email = e.target.querySelector('input[type="email"]').value.trim();
-
-    if (!name || !email) {
-      showToast('⚠ Please fill in your name and email.');
-      return;
-    }
-
-    btn.textContent = 'Sending...';
-    btn.disabled    = true;
-
+    if (!name || !email) { showToast('⚠ Please fill in your name and email.'); return; }
+    btn.textContent = 'Sending...'; btn.disabled = true;
     setTimeout(() => {
-      btn.textContent      = 'Sent! ✓';
-      btn.style.background = '#2a7a4a';
-      showToast('✓ Message sent! I\'ll get back to you soon.');
-
+      btn.textContent = 'Sent! ✓'; btn.style.background = '#2a7a4a';
+      showToast("✓ Message sent! I'll get back to you soon.");
       setTimeout(() => {
-        btn.textContent      = 'Send Message →';
-        btn.style.background = '';
-        btn.disabled         = false;
+        btn.textContent = 'Send Message →'; btn.style.background = ''; btn.disabled = false;
         e.target.reset();
       }, 2500);
     }, 1200);
   };
 
 
-  // ── 9. BACK TO TOP ──────────────────────────────────────
+  // ── 13. BACK TO TOP ──────────────────────────────────
   const backTop = document.getElementById('backTop');
-  window.addEventListener('scroll', () => {
-    backTop.classList.toggle('visible', window.scrollY > 500);
-  }, { passive: true });
+  window.addEventListener('scroll', () => backTop.classList.toggle('visible', window.scrollY > 500), { passive: true });
   backTop?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
 
-  // ── 10. YEAR ────────────────────────────────────────────
-  const yearEl = document.getElementById('year');
-  if (yearEl) yearEl.textContent = new Date().getFullYear();
-
-
-  // ── 11. SKILL CARDS — stagger on scroll ─────────────────
-  const skillObserver = new IntersectionObserver((entries) => {
-    entries.forEach((entry, i) => {
-      if (entry.isIntersecting) {
-        setTimeout(() => entry.target.style.opacity = '1', i * 80);
-      }
-    });
-  }, { threshold: 0.15 });
-
-  document.querySelectorAll('.skill-card').forEach(card => {
-    card.style.opacity = '0';
-    card.style.transition = 'opacity 0.5s ease, transform 0.2s, border-color 0.2s, box-shadow 0.2s';
-    skillObserver.observe(card);
-  });
+  // ── 14. FOOTER YEAR ──────────────────────────────────
+  const yr = document.getElementById('year');
+  if (yr) yr.textContent = new Date().getFullYear();
 
 });
